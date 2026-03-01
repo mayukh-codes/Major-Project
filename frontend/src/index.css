@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #E3E6E6;
+    color: #0F1111;
+    font-family: Arial, sans-serif;
+    /* Amazon Ember would be ideal, but Arial is the exact fallback Amazon uses */
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@layer components {
+
+  /* Amazon-style Buttons */
+  .btn-amazon-yellow {
+    @apply px-4 py-1.5 bg-[#FFD814] text-[#0F1111] text-sm rounded-full cursor-pointer transition-all duration-200 hover:bg-[#F7CA00];
+    box-shadow: 0 2px 5px 0 rgba(213, 217, 217, .5);
+  }
+
+  .btn-amazon-orange {
+    @apply px-4 py-1.5 bg-[#FFA41C] text-[#0F1111] text-sm rounded-full cursor-pointer transition-all duration-200 hover:bg-[#FA8900];
+    box-shadow: 0 2px 5px 0 rgba(213, 217, 217, .5);
+  }
+
+  /* Amazon Navbar Hover Outline */
+  .nav-item-hover {
+    @apply border border-transparent hover:border-white rounded-sm transition-all px-2 py-1 cursor-pointer;
+  }
+
+  /* Amazon link blue */
+  .amazon-link {
+    @apply text-[#007185] hover:text-[#C7511F] hover:underline cursor-pointer transition-colors;
+  }
+}
+
+@layer utilities {
+  .price-fraction {
+    text-anchor: start;
+    font-size: 10px;
+    position: relative;
+    top: -0.5em;
+  }
+
+  /* Animations */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite linear;
+    background: linear-gradient(to right, #f0f0f0 0%, #e0e0e0 20%, #f0f0f0 40%, #f0f0f0 100%);
+    background-size: 1000px 100%;
+  }
+}
+
+/* Custom scrollbar to match OS default better */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #A6A6A6 transparent;
+}
